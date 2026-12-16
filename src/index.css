@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter';
+  src: url(/src/assets/fonts/Inter-Regular.woff2);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: 'wdth' 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(/src/assets/fonts/Inter-Medium.woff2);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings: 'wdth' 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url(/src/assets/fonts/Inter-SemiBold.woff2);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  font-variation-settings: 'wdth' 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Antonio';
+  src: url(/src/assets/fonts/Antonio-Bold.woff2);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: 'wdth' 100;
+  font-display: swap;
+}
+
+@layer utilities {
+  .section-two {
+   @apply transition-colors duration-500;
+  } 
+  .section-two.active {
+   @apply bg-black text-white;
+  }
+
+  .focus-section.clone {
+    @apply text-[#D93829] bg-[#162436] pt-2 shadow-[0px_0px_15px_#162436];
+  }
+}
+

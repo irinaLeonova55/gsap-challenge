@@ -1,0 +1,24 @@
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+
+import FrameByFrame from './assets/pages/FrameByFrame'
+import Home from './assets/pages/Home';
+import Progress from './assets/pages/Progress';
+import Focus from './assets/pages/Focus';
+
+
+function App() {
+  return (
+    <div className="w-full h-screen grid grid-cols-1 gap-4 justify-center items-center">
+      <Router>
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/gsap-1" element={<FrameByFrame/>}/>
+          <Route path='/gsap-2' element={<Progress/>}/>
+          <Route path='/gsap-3' element={<Focus/>}/>
+        </Routes>
+      </Router>
+    </div>
+  )
+}
+
+export default App
