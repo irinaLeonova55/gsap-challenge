@@ -13,9 +13,14 @@ const Home = () => {
             path: "/gsap-2"
         },
         {
-            id: 2,
+            id: 3,
             title: "Focus",
             path: "/gsap-3"
+        },
+        {
+            id: 4,
+            title: "Ring",
+            path: "/gsap-4"
         }
     ]
   return (

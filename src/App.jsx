@@ -4,6 +4,7 @@ import FrameByFrame from './assets/pages/FrameByFrame'
 import Home from './assets/pages/Home';
 import Progress from './assets/pages/Progress';
 import Focus from './assets/pages/Focus';
+import Ring from "./assets/pages/Ring";
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Route path="/gsap-1" element={<FrameByFrame/>}/>
           <Route path='/gsap-2' element={<Progress/>}/>
           <Route path='/gsap-3' element={<Focus/>}/>
+          <Route path='/gsap-4' element={<Ring/>}/>
         </Routes>
       </Router>
     </div>

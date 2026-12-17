@@ -1,4 +1,7 @@
+
 @import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&display=swap');
 
 @font-face {
   font-family: 'Inter';
