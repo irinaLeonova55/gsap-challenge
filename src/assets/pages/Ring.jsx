@@ -14,7 +14,6 @@ const Ring = () => {
     (context, contextSafe) => {
       let split;
 
-      // Оборачиваем запуск в contextSafe, чтобы GSAP отслеживал анимации после промиса
       const initAnimation = contextSafe(() => {
         if (!textRef.current || !stageRef.current) return;
 
@@ -38,10 +37,10 @@ const Ring = () => {
         tl.set(chars, {
             position: 'absolute',
           x: 0,
-          xPercent: -50, // Центрируем саму букву на оси вращения
+          xPercent: -50, 
           left: "50%",
           transformPerspective: 800,
-          transformOrigin: "0 0 -700", // Четкая ось вращения по центру буквы
+          transformOrigin: "0 0 -700", 
         })
           .fromTo(
             chars,
