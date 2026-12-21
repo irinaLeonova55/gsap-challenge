@@ -24,7 +24,7 @@ const Home = () => {
         },
             {
             id: 5,
-            title: "WaveFooter",
+            title: "Paper Letters",
             path: "/gsap-5"
         }
     ]

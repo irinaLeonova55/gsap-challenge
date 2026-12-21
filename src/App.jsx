@@ -5,7 +5,7 @@ import Home from './assets/pages/Home';
 import Progress from './assets/pages/Progress';
 import Focus from './assets/pages/Focus';
 import Ring from "./assets/pages/Ring";
-import WaveFooter from "./assets/pages/WaveFooter";
+import PaperLetters from "./assets/pages/PaperLetters";
 
 
 function App() {
@@ -18,7 +18,7 @@ function App() {
           <Route path='/gsap-2' element={<Progress/>}/>
           <Route path='/gsap-3' element={<Focus/>}/>
           <Route path='/gsap-4' element={<Ring/>}/>
-          <Route path='/gsap-5' element={<WaveFooter/>}/>
+          <Route path='/gsap-5' element={<PaperLetters/>}/>
         </Routes>
       </Router>
     </div>

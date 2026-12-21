@@ -4,9 +4,9 @@ import { useRef } from "react";
 
 gsap.registerPlugin(useGSAP);
 
-const PaperHarfs = () => {
+const PaperLetters = () => {
   const containerRef = useRef(null);
-  const hoverRef = useRef(null); // неподвижная зона по размеру слова: только она реагирует на мышь
+  const hoverRef = useRef(null); 
   const wrapperRef = useRef(null);
   const srcRef = useRef(null);
   const topRef = useRef(null);
@@ -19,17 +19,12 @@ const PaperHarfs = () => {
       const hoverZone = hoverRef.current;
 
       if (!srcText || !topText || !wrapper || !hoverZone) return;
-
-      // Положение волны в покое, когда курсор не над словом. 0 = ни одна полоска не поднята,
-      // светлое слово лежит ровно поверх тёмного. (0.4 давало бы «горб» посередине.)
       const REST_PROGRESS = 0;
 
-      // Размеры эффекта (подъём, блюр, клик) заданы для шрифта 390px.
-      // На другом экране размер шрифта другой, поэтому всё умножаем на k = текущий шрифт / 390.
       const BASE_FONT = 390;
-      const LIFT = 50; // подъём полоски волны
-      const PRESS_LIFT = 25; // подъём верхнего слоя при нажатии
-      const BLUR = 8; // блюр нижнего слоя
+      const LIFT = 50; 
+      const PRESS_LIFT = 25;
+      const BLUR = 8; 
       let k = 1;
 
       let waveTl;
@@ -39,22 +34,21 @@ const PaperHarfs = () => {
       let resizeTimer;
 
       const buildSlice = () => {
-        // offsetWidth/offsetHeight не зависят от transform (scale, blur и т.д.)
+        
         const width = srcText.offsetWidth;
         const height = srcText.offsetHeight;
         if (width === 0) return;
 
         k = parseFloat(getComputedStyle(srcText).fontSize) / BASE_FONT;
-        gsap.set(srcText, { filter: `blur(${BLUR * k}px)` }); // блюр задаём здесь, а не классом, чтобы он масштабировался
+        gsap.set(srcText, { filter: `blur(${BLUR * k}px)` }); 
 
         if (waveTl) waveTl.kill();
         if (introTl) introTl.kill();
         topText.innerHTML = "";
 
-        const word = srcText.textContent; // слово берём из нижнего слоя, чтобы слои не разошлись
+        const word = srcText.textContent; 
         const step = 2;
-        // tracking-[-0.09em] отрицательный: последняя буква выступает за правый край блока,
-        // поэтому режем с запасом на величину letter-spacing, иначе справа останется тёмная кромка
+       
         const overhang = Math.abs(parseFloat(getComputedStyle(srcText).letterSpacing)) || 0;
         const count = Math.ceil((width + overhang) / step);
         const fragment = document.createDocumentFragment();
@@ -62,16 +56,14 @@ const PaperHarfs = () => {
         for (let i = 0; i <= count; i++) {
           const div = document.createElement("div");
 
-          // Статичные стили задаём напрямую через div.style, а не через gsap.set:
-          // пока div лежит в DocumentFragment (вне страницы), GSAP не может прочитать
-          // его computed-стили и молча пропускает некоторые свойства, например textIndent.
+          
           Object.assign(div.style, {
-            position: "absolute", // полоски лежат друг на друге, а не столбиком
+            position: "absolute", 
             top: "0px",
-            left: "0px", // отсчёт от topRef (он сам absolute, значит является опорой)
+            left: "0px", 
             width: `${step + 1}px`,
             height: `${height}px`,
-            textIndent: `${-i * step}px`, // сдвигаем текст влево, чтобы полоска показывала «свой» кусок слова
+            textIndent: `${-i * step}px`, 
             color: "#FFEFAE",
             overflow: "hidden",
             whiteSpace: "nowrap",
@@ -79,7 +71,6 @@ const PaperHarfs = () => {
           });
           div.textContent = word;
 
-          // позицию по x отдаём GSAP, чтобы его кэш трансформаций был в порядке
           gsap.set(div, { x: i * step });
 
           fragment.appendChild(div);
@@ -107,9 +98,9 @@ const PaperHarfs = () => {
           });
 
         if (firstBuild) {
-          // интро играем только один раз, а не при каждом ресайзе
+        
           firstBuild = false;
-          // горб пробегает по слову слева направо и уходит за правый край: слово становится ровным
+      
           introTl = gsap.fromTo(
             waveTl,
             { progress: 0 },
@@ -120,8 +111,6 @@ const PaperHarfs = () => {
         }
       };
 
-      // ResizeObserver сработает сразу при observe и потом при смене размера
-      // (в том числе когда загрузится шрифт), поэтому отдельный fonts.ready не нужен
       let observed = false;
       const resizeObserver = new ResizeObserver(() => {
         if (!observed) {
@@ -134,11 +123,9 @@ const PaperHarfs = () => {
       });
       resizeObserver.observe(srcText);
 
-      // Все события теперь слушает не window, а только зона слова (hoverZone).
       const handlePointerMove = contextSafe((e) => {
         if (!waveTl) return;
-        // позиция курсора внутри слова: 0 у левого края, 1 у правого
-        // (зона неподвижна, двигается только .wrapper внутри неё, поэтому цифры стабильны)
+
         const rect = hoverZone.getBoundingClientRect();
         const xp = gsap.utils.clamp(0, 1, (e.clientX - rect.left) / rect.width);
         gsap.to(waveTl, { progress: xp, overwrite: true });
@@ -162,7 +149,7 @@ const PaperHarfs = () => {
       });
 
       const handlePointerUp = contextSafe(() => {
-        if (!isPressed) return; // отпустили не после нажатия на слове: ничего не делаем
+        if (!isPressed) return; 
         isPressed = false;
         gsap
           .timeline({ defaults: { ease: "bounce.out", duration: 0.5 } })
@@ -178,13 +165,9 @@ const PaperHarfs = () => {
           );
       });
 
-      // Курсор ушёл со слова: волна уходит за край слова, слово становится ровным,
-      // а сдвиг от параллакса возвращается в ноль.
-      // Если в этот момент кнопка была зажата, заодно «отпускаем» слово.
       const handlePointerLeave = contextSafe(() => {
         if (waveTl) {
-          // положения 0 и 1 одинаково «ровные» (ни одна полоска не поднята),
-          // поэтому волна уходит к ближайшему краю, а не пробегает всё слово
+     
           const nearestFlat = waveTl.progress() > 0.5 ? 1 : 0;
           gsap.to(waveTl, {
             progress: nearestFlat,
@@ -259,16 +242,11 @@ const PaperHarfs = () => {
         </div>
       </div>
 
-      {/* @container: размер слова считается от ширины этого блока (единицы cqw) */}
       <div className="@container w-full">
-        {/* зона наведения: w-fit делает её ровно по ширине слова, сама она не двигается.
-            touch-pan-y: на телефоне вертикальный жест скроллит страницу, а горизонтальный двигает волну */}
+       
         <div ref={hoverRef} className="w-fit touch-pan-y">
-          {/* wrapper = общая система координат для обоих слоёв (он двигается при параллаксе).
-              pointer-events-none: мышь «проходит сквозь» слои и попадает ровно в прямоугольник зоны.
-              Без этого область попадания у текста выше и ниже строки, и реакция шла бы за пределами слова */}
+      
           <div ref={wrapperRef} className="wrapper relative z-0 pointer-events-none -ml-[0.06em] text-[23cqw]">
-            {/* нижний слой: в потоке, задаёт размер wrapper */}
             <div
               ref={srcRef}
               className="src-text text-[#273324] font-bold uppercase tracking-[-0.09em] leading-none z-1"
@@ -276,7 +254,6 @@ const PaperHarfs = () => {
               Lichence
             </div>
 
-            {/* верхний слой: пустой, растянут на весь wrapper, полоски JS добавит сам */}
             <div
               ref={topRef}
               aria-hidden="true"
@@ -294,4 +271,4 @@ const PaperHarfs = () => {
   );
 };
 
-export default PaperHarfs;
+export default PaperLetters;
