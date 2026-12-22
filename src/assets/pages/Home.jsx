@@ -26,6 +26,11 @@ const Home = () => {
             id: 5,
             title: "Paper Letters",
             path: "/gsap-5"
+        },
+                    {
+            id: 6,
+            title: "Architect Menu",
+            path: "/gsap-6"
         }
     ]
   return (

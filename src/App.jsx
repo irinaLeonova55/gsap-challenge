@@ -6,6 +6,7 @@ import Progress from './assets/pages/Progress';
 import Focus from './assets/pages/Focus';
 import Ring from "./assets/pages/Ring";
 import PaperLetters from "./assets/pages/PaperLetters";
+import ArchitectMenu from "./assets/pages/ArchitectMenu";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route path='/gsap-3' element={<Focus/>}/>
           <Route path='/gsap-4' element={<Ring/>}/>
           <Route path='/gsap-5' element={<PaperLetters/>}/>
+          <Route path='/gsap-6' element={<ArchitectMenu/>}/>
         </Routes>
       </Router>
     </div>

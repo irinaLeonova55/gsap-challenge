@@ -40,6 +40,10 @@
   font-display: swap;
 }
 
+body {
+  background: #5a82b3;
+}
+
 @layer utilities {
   .section-two {
    @apply transition-colors duration-500;

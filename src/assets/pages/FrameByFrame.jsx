@@ -45,7 +45,7 @@ const FrameByFrame = () => {
 
   }, { scope: containerRef })
   return (
-    <div ref={containerRef} className="flex justify-between w-full h-full px-12 pt-10 overflow-hidden">
+    <div ref={containerRef} className="bg-white flex justify-between w-full h-full px-12 pt-10 overflow-hidden">
       <div className="relative h-full">
         <span className="first-word absolute bottom-[0.41em] left-0 block text-[28em] font-[Inter] font-bold leading-none tracking-[-0.115em] ml-[-0.03em] z-0 text-[#131210]">frame</span>
   
