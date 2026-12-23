@@ -12,6 +12,7 @@ import gsap from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import { useRef, useState } from 'react';
 import logo from '../icons/architect-logo.svg'
+import bgImage from '../images/hero-architect.png'
 
 gsap.registerPlugin(useGSAP, CustomEase)
 
@@ -32,12 +33,12 @@ const ArchitectMenu = () => {
     ]
 
     const socialLinks = [
-        {id: 1, alt: 'Behance', icon: <IconBrandBehance size={30} stroke={2} />, href: '/'},
-        {id: 2, alt: 'Instagram', icon: <IconBrandInstagram size={30} stroke={2} />, href: '/'},
-        {id: 3, alt: 'Linkedin', icon: <IconBrandLinkedin size={30} stroke={2} />, href: '/'},
-        {id: 4, alt: 'YouTube', icon: <IconBrandYoutube size={30} stroke={2} />, href: '/'},
-        {id: 5, alt: 'Vimeo', icon: <IconBrandVimeo size={30} stroke={2} />, href: '/'},
-        {id: 6, alt: 'TikTok', icon: <IconBrandTiktok size={30} stroke={2} />, href: '/'},
+        {id: 1, alt: 'Behance', icon: <IconBrandBehance size={30} stroke={1.5} />, href: '/'},
+        {id: 2, alt: 'Instagram', icon: <IconBrandInstagram size={30} stroke={1.5} />, href: '/'},
+        {id: 3, alt: 'Linkedin', icon: <IconBrandLinkedin size={30} stroke={1.5} />, href: '/'},
+        {id: 4, alt: 'YouTube', icon: <IconBrandYoutube size={30} stroke={1.5} />, href: '/'},
+        {id: 5, alt: 'Vimeo', icon: <IconBrandVimeo size={30} stroke={1.5} />, href: '/'},
+        {id: 6, alt: 'TikTok', icon: <IconBrandTiktok size={30} stroke={1.5} />, href: '/'},
     ]
 
     const [mainLinksHover, setMainLinksHover] = useState(false)
@@ -89,19 +90,20 @@ const ArchitectMenu = () => {
 
 
   return (
-    <div ref={containerRef} className='relative'>
-       <nav className='fixed left-0 top-0 w-full text-xl text-[#F2EFE9]/80 uppercase font-[Inter] font-normal tracking-[-0.03em] z-50 px-5 py-7'>
+    <div ref={containerRef} className='relative min-h-screen w-full bg-cover bg-center bg-no-repeat' style={{backgroundImage: `url(${bgImage})`}}>
+       <nav className={`fixed left-0 top-0 w-full text-lg uppercase font-[Inter] font-medium tracking-[-0.03em] z-50 px-5 py-7 transition-colors duration-1000 ${isMenuOpen? 'text-[#F2EFE9]/80' : 'text-[#12354E]'}`}>
         <ul className='flex justify-between items-center list-none'>
             <li><a href='/'>ARCHIVE</a></li>
             <li className='text-start'><a href='/'>INQUIRIES</a></li>
-            <li className='flex justify-center'>
+            <li className={`flex justify-center font-[Antonio] text-2xl tracking-wide`}>
                 <a href='/'>
-                    <img src={logo} alt='Home' className='w-7 h-auto'/>
+                KINETA
+                    {/*<img src={logo} alt='Home' className='w-9 h-auto'/>*/}
                 </a>
             </li>
             <li className='text-center'>EN / <span className='opacity-50'>RU</span></li>
             <li>
-              <button aria-expanded={isMenuOpen} onClick={toggleMenu} className='w-15 cursor-pointer text-end text-xl text-[#F2EFE9]/90 uppercase font-[Inter] font-normal hover:opacity-50 transition-all duration-300'>{isMenuOpen? 'Close' : "Menu"}</button>
+              <button aria-expanded={isMenuOpen} onClick={toggleMenu} className={`w-15 cursor-pointer text-end text-xl uppercase font-[Inter] font-normal hover:opacity-50 transition-colors duration-1000 ${isMenuOpen? 'text-[#F2EFE9]/80' : 'text-[#12354E]'}`}>{isMenuOpen? 'Close' : "Menu"}</button>
             </li>
         </ul>  
       </nav>
@@ -123,12 +125,12 @@ const ArchitectMenu = () => {
                     </li>
                   ))}
             </ul>
-            <div className='self-end'>
+            <div className='self-center'>
               <ul className='w-fit flex flex-col gap-2'
                     onMouseEnter={() => setSecondaryLinksHover(true)}
                     onMouseLeave={() => setSecondaryLinksHover(false)}>
                 {secondaryLinks.map((link, index) => (
-                    <li key={link.id} className={`font-[Antonio] p-[0.1em] m-[-0.1em] font-bold text-6xl text-[#F2EFE9] leading-none w-fit overflow-hidden transition-opacity duration-300 ${secondaryLinkActive !== index && secondaryLinksHover ? 'opacity-60' : ''}`}
+                    <li key={link.id} className={`font-[Antonio] p-[0.1em] m-[-0.1em] font-bold text-6xl text-[#F2EFE9] leading-none w-fit overflow-hidden transition-opacity duration-500 ${secondaryLinkActive !== index && secondaryLinksHover ? 'opacity-60' : ''}`}
                       onMouseEnter={() => setSecondaryLinkActive(index)}
                       onMouseLeave={() => setSecondaryLinkActive(null)}>
                         <a href={link.href} className='secondary-link-item block'>
@@ -140,8 +142,8 @@ const ArchitectMenu = () => {
             </div>
           </div>
         </div>
-            <div className='flex justify-end w-full'>
-                <div className='min-w-[24%]'>
+            {/*<div className='flex justify-end w-full'>
+                <div className='min-w-[24%] self-start'>
                   <ul className='grid grid-cols-3 gap-3 max-w-35'>
 
                      {socialLinks.map((link) => (
@@ -153,7 +155,7 @@ const ArchitectMenu = () => {
                     ))}
                   </ul>
                 </div>
-            </div>
+            </div>*/}
     </div>
     </div>
   )
